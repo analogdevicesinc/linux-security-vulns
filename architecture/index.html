@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="./">
+<html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta content="This section explains how the vulnerability results are obtained." name="description" />
 
     <title>Architecture &#8212; Linux Security Vulns  documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=b1d7a81a" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.min.css?v=8954a24a" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="../_static/app.min.css?v=ee5f9556" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.min.css?v=8954a24a" />
     <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-    <script async="async" src="_static/app.umd.js?v=daa30c51"></script>
-    <script src="_static/custom.umd.js?v=7562a5f2"></script>
-    <link rel="icon" href="_static/icon.svg"/>
-    <link rel="index" title="Index" href="genindex.html" />
-    <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="Linux Security Vulns" href="index.html" />
+    <script async="async" src="../_static/app.umd.js?v=caf7608a"></script>
+    <script src="../_static/custom.umd.js?v=7562a5f2"></script>
+    <link rel="icon" href="../_static/icon.svg"/>
+    <link rel="index" title="Index" href="../genindex/" />
+    <link rel="search" title="Search" href="../search/" />
+    <link rel="prev" title="Linux Security Vulns" href="../" />
    
   
   
@@ -73,7 +73,7 @@
         
         <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
         
-        <a id="logo" href="index.html">
+        <a id="logo" href="../">
           <div>Linux Security Vulns</div>
         </a>
       </span>
@@ -85,7 +85,9 @@
 
 
   <div class="repotoc-tree overlay">
-    <root/>
+    <root>
+  <a href="../index.html" class="current">Linux Security Vulns</a>
+</root>
 
   </div>
     <div class="localtoc">
@@ -120,7 +122,7 @@
   
       <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-    <a id="no-logo" href="index.html">
+    <a id="no-logo" href="../">
       Linux Security Vulns
     </a><input id="input-switch-toc" type="checkbox">
 <label id="show-repotoc" for="input-switch-toc">
@@ -130,7 +132,9 @@ All content
 Content on this topic
 </label>
 <div class="repotoc-tree">
-  <root/>
+  <root>
+  <a href="../index.html" class="current">Linux Security Vulns</a>
+</root>
 
 </div>
 <div class="toc-tree">
@@ -373,7 +377,9 @@ vulnerability management system.</p>
 all CVEs affecting that release. In this context, grondig and strak should
 produce the same CVE list.</p></li>
 <li><p><strong>CVE artifact scan</strong> (<code class="docutils literal notranslate"><span class="pre">check-artifact.yml</span></code>): downloads build artifacts
-from a S3 storage to collect SBOMs, format and queries grondig.</p></li>
+from S3 storage, collects SBOMs, and queries grondig. It uploads
+<code class="docutils literal notranslate"><span class="pre">findings.json</span></code> and returns the scanned commit SHA as the <code class="docutils literal notranslate"><span class="pre">sha</span></code> workflow
+output.</p></li>
 </ul>
 <p>Both workflows share the <a class="icon git reference external" href="https://github.com/analogdevicesinc/linux-security-vulns/tree/ci/check/action.yml" target="_blank">check/action.yml</a>
 composite action</p>
@@ -647,7 +653,7 @@ their mainline equivalents).</p>
           </div>
               <div class="related">
                 &nbsp;
-    <a href="index.html" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Linux Security Vulns</a>
+    <a href="../" title="Previous document (Alt+Shift+LeftArrow)" class="prev">Linux Security Vulns</a>
     <div></div>
               </div>
           

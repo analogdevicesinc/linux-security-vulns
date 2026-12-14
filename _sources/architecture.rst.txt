@@ -227,7 +227,9 @@ Two check workflows are provided:
   all CVEs affecting that release. In this context, grondig and strak should
   produce the same CVE list.
 - **CVE artifact scan** (``check-artifact.yml``): downloads build artifacts
-  from a S3 storage to collect SBOMs, format and queries grondig.
+  from S3 storage, collects SBOMs, and queries grondig. It uploads
+  ``findings.json`` and returns the scanned commit SHA as the ``sha`` workflow
+  output.
 
 Both workflows share the :git+linux-security-vulns:`ci:check/action.yml`
 composite action
