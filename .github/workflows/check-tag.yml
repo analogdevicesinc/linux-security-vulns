@@ -48,9 +48,10 @@ jobs:
         url: ${{ inputs.url }}
 
     - name: Create summary
+      env:
+        RESULT_FILE: ${{ steps.check.outputs.result-file }}
       run: |
-        result='${{ steps.check.outputs.result }}'
-        cves=$(echo "$result" | jq --arg tag "${{ inputs.tag }}" '.[$tag].cves')
+        cves=$(jq --arg tag "${{ inputs.tag }}" '.[$tag].cves' "$RESULT_FILE")
         len=$(echo "$cves" | jq length)
 
         echo "## CVEs in ${{ inputs.tag }}: $len" >> $GITHUB_STEP_SUMMARY

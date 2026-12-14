@@ -16,9 +16,6 @@ inputs:
     default: ${{ github.token }}
 
 outputs:
-  result:
-    description: 'list of cves per uid, in json'
-    value: ${{ steps.check.outputs.result }}
   result-file:
     description: 'path to the result file'
     value: ${{ steps.check.outputs.result-file }}
@@ -50,18 +47,13 @@ runs:
           printf '%s' '${{ inputs.request }}' > "$request_file"
         fi
 
+        result_file=findings.json
         if [[ -n "${{ inputs.url }}" ]]; then
-          result=$(curl -sS -k "${{ inputs.url }}" \
+          curl -sS -k "${{ inputs.url }}" \
             -H 'Content-Type: application/json' \
-            -d @"$request_file")
+            -d @"$request_file" > "$result_file"
         else
-          result=$(./grondig --post-db ./post.db < "$request_file")
+          ./grondig --post-db ./post.db < "$request_file" > "$result_file"
         fi
 
-        echo "$result"
-
-        echo "$result" > grondig-result.json
-        echo "result-file=grondig-result.json" >> $GITHUB_OUTPUT
-        echo 'result<<EOF' >> $GITHUB_OUTPUT
-        echo "$result" >> $GITHUB_OUTPUT
-        echo 'EOF' >> $GITHUB_OUTPUT
+        echo "result-file=$result_file" >> "$GITHUB_OUTPUT"

@@ -40,6 +40,12 @@ jobs:
     steps:
     - uses: analogdevicesinc/doctools/blank@action
 
+    - name: Download scan result
+      uses: actions/download-artifact@v8
+      with:
+        name: findings.json
+        path: ${{ runner.temp }}
+
     - name: Merge result
       run: |
         # Merge result
@@ -49,15 +55,13 @@ jobs:
 
         ref="${{ inputs.ref }}"
         ref=$(echo "$ref" | sed 's|/|-|g')
-        echo '${{ needs.check.outputs.result }}' > result.json
         jq -cn \
           --arg ref "${{ inputs.ref }}" \
           --arg sha "${{ needs.check.outputs.sha }}" \
           --arg modified "$(date -u +%Y-%m-%dT%H:%M:%S.%6NZ)" \
-          --slurpfile result result.json \
+          --slurpfile result "$RUNNER_TEMP/findings.json" \
           '{"ref": $ref, "sha": $sha, "modified": $modified, "result": $result[0]}' \
           > "${ref}.json"
-        rm result.json
 
         ls refs-*.json | jq -nR '[inputs]' > refs.json
 

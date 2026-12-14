@@ -105,12 +105,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Download scan result
+        uses: actions/download-artifact@v8
+        with:
+          name: findings.json
+          path: ${{ runner.temp }}
+
       - name: Sync grondig results with SCA
         env:
           SCA_AUTH_TOKEN: ${{ secrets.SCA_AUTH_TOKEN }}
         run: |
-          printf '%s' '${{ needs.check.outputs.result }}' | \
-            python3 .github/scripts/linux2sca.py \
-              --url     https://sca.example.com \
-              --token   "${SCA_AUTH_TOKEN}" \
-              --project "${{ inputs.sca-project }}"
+          python3 .github/scripts/linux2sca.py \
+            --url     https://sca.example.com \
+            --token   "${SCA_AUTH_TOKEN}" \
+            --project "${{ inputs.sca-project }}" \
+            < "$RUNNER_TEMP/findings.json"

@@ -41,8 +41,6 @@ on:
     outputs:
       sha:
         value: ${{ jobs.check.outputs.sha }}
-      result:
-        value: ${{ jobs.check.outputs.result }}
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
@@ -55,8 +53,6 @@ jobs:
       id-token: write
     outputs:
       sha: ${{ steps.get-artifacts.outputs.sha }}
-      result: ${{ steps.check.outputs.result }}
-      result-file: ${{ steps.check.outputs.result-file }}
 
     steps:
     - uses: cloudsmith-io/cloudsmith-cli-action@v1.0.5
@@ -154,13 +150,13 @@ jobs:
         url: ${{ inputs.url }}
 
     - name: Create summary
+      env:
+        RESULT_FILE: ${{ steps.check.outputs.result-file }}
       run: |
         [[ "${{ runner.debug }}" == "1" ]] && set -x
 
-        result=$(cat grondig-result.json)
-
         echo "## CVEs in $tag per defconfig" >> $GITHUB_STEP_SUMMARY
-        echo "$result" | jq -c 'to_entries[]' | while IFS= read -r entry; do
+        jq -c 'to_entries[]' "$RESULT_FILE" | while IFS= read -r entry; do
           file=$(echo "$entry" | jq -r '.key')
           cves=$(echo "$entry" | jq -c '.value.cves')
           len=$(echo "$cves" | jq length)
@@ -176,3 +172,12 @@ jobs:
             "| " + join(" | ") + " |"' >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
         done
+
+    - name: Upload scan result
+      uses: actions/upload-artifact@v7
+      with:
+        name: findings.json
+        path: ${{ steps.check.outputs.result-file }}
+        archive: false
+        if-no-files-found: error
+        overwrite: true
